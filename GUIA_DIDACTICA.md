@@ -1,0 +1,64 @@
+# Guía didáctica: Laboratorio de acceso remoto local (Windows ↔ Linux) con SSH
+
+[Español](README.md) · [English](README_EN.md) · [Bable/Asturianu](README_AST.md) · [Guía ES](GUIA_DIDACTICA.md) · [Guía EN](GUIA_DIDACTICA_EN.md) · [Guía AST](GUIA_DIDACTICA_AST.md)
+
+## Objetivo
+
+Aprender a usar `client/connect.ps1` paso a paso, entender qué hace cada opción y saber comprobar el resultado.
+
+## Antes de empezar
+
+Español · English · Bable/Asturianu
+
+## Paso 1. Preparar el entorno
+
+```bash
+git clone https://github.com/BENDER35/sc-lab-win-loc.git
+cd sc-lab-win-loc
+chmod +x client/connect.ps1
+```
+
+## Paso 2. Probar sin efectos
+
+Ejecuta primero el modo de ayuda o simulación (si existe) y lee la salida:
+
+```bash
+./client/connect.ps1 --help
+```
+
+## Paso 3. Ejecutar un caso real
+
+```bash
+./scripts/generate-key.sh
+./client/connect.sh -H 192.168.1.50 -u labremote -k ./keys/lab_ed25519
+powershell -ExecutionPolicy Bypass -File .\client\connect.ps1 -Host 192.168.1.50 -User labremote -Key .\keys\lab_ed25519
+powershell -ExecutionPolicy Bypass -File .\windows\setup-ssh-server.ps1 -Uninstall
+```
+
+## Paso 4. Verificar
+
+- Revisa los archivos generados y la salida por terminal.
+- Comprueba que no se han modificado archivos inesperados con `git status`.
+- Si algo falla, vuelve a ejecutar con `--help` y revisa los requisitos.
+
+## Ejercicios propuestos
+
+1. Ejecuta el script con cada opción principal y anota la diferencia.
+2. Cambia un parámetro y explica cómo cambia el resultado.
+3. Restaura el estado inicial con `git checkout -- .`.
+
+## Solución de problemas
+
+| Síntoma | Acción |
+|---|---|
+| `Permission denied` | `chmod +x client/connect.ps1` |
+| Falta un módulo de Python | `python3 -m pip install <módulo>` |
+| El espejo no sincroniza | Comprueba los secretos `GITLAB_TOKEN` / `GH_TOKEN` |
+
+## Glosario
+
+- **script**: archivo con instrucciones para automatizar una tarea.
+- **espejo**: copia idéntica del repositorio en otra plataforma.
+- **dry-run**: simulación que no modifica nada.
+
+Para más contexto: Español · English · Bable/Asturianu.

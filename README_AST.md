@@ -1,0 +1,57 @@
+# Laboratorio de acceso remoto local (Windows ↔ Linux) con SSH
+
+[Español](README.md) · [English](README_EN.md) · [Bable/Asturianu](README_AST.md) · [Guía ES](GUIA_DIDACTICA.md) · [Guía EN](GUIA_DIDACTICA_EN.md) · [Guía AST](GUIA_DIDACTICA_AST.md)
+
+> Documentación en castellán, inglés y bable/asturianu.
+
+## Descripción
+
+Español · English · Bable/Asturianu
+
+## Ficheros principales
+
+- `client/connect.ps1`
+- `client/connect.sh`
+- `scripts/generate-key.sh`
+- `scripts/mirror-status.sh`
+- `scripts/release-zip.sh`
+- `windows/setup-ssh-server.ps1`
+
+
+## Requisitos
+
+- Git y un terminal con Bash (Linux, macOS o WSL).
+- Python 3 o PowerShell, según el script.
+- Permisos d’execución: `chmod +x *.sh`.
+
+## Instalación
+
+```bash
+git clone https://github.com/BENDER35/sc-lab-win-loc.git
+cd sc-lab-win-loc
+chmod +x *.sh scripts/*.sh 2>/dev/null || true
+```
+
+## Usu
+
+```bash
+./scripts/generate-key.sh
+./client/connect.sh -H 192.168.1.50 -u labremote -k ./keys/lab_ed25519
+powershell -ExecutionPolicy Bypass -File .\client\connect.ps1 -Host 192.168.1.50 -User labremote -Key .\keys\lab_ed25519
+powershell -ExecutionPolicy Bypass -File .\windows\setup-ssh-server.ps1 -Uninstall
+```
+
+Usa siempres `--help` pa ver les opciones reales.
+
+## Espeyu automáticu
+
+Sincronización bidireccional GitHub ↔ GitLab con GitHub Actions y GitLab CI. Los tokens guárden(se) como secretos (`GITLAB_TOKEN` en GitHub, `GH_TOKEN` en GitLab).
+
+- GitHub: `BENDER35/sc-lab-win-loc`
+- GitLab: `BENDER_5000/sc-lab-win-loc`
+
+Pa forzar una sincronización manual, executa `scripts/mirror-to-gitlab.sh` o `scripts/mirror-to-github.sh`.
+
+## Llicencia
+
+Mira el ficheru `LICENSE` del repositoriu.

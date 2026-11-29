@@ -1,0 +1,64 @@
+# Didactic guide: Laboratorio de acceso remoto local (Windows ↔ Linux) con SSH
+
+[Español](README.md) · [English](README_EN.md) · [Bable/Asturianu](README_AST.md) · [Guía ES](GUIA_DIDACTICA.md) · [Guía EN](GUIA_DIDACTICA_EN.md) · [Guía AST](GUIA_DIDACTICA_AST.md)
+
+## Goal
+
+Learn how to use `client/connect.ps1` step by step, understand each option and verify the result.
+
+## Before you start
+
+Español · English · Bable/Asturianu
+
+## Step 1. Prepare the environment
+
+```bash
+git clone https://github.com/BENDER35/sc-lab-win-loc.git
+cd sc-lab-win-loc
+chmod +x client/connect.ps1
+```
+
+## Step 2. Test safely
+
+Run the help or dry-run mode first (if available) and read the output:
+
+```bash
+./client/connect.ps1 --help
+```
+
+## Step 3. Run a real case
+
+```bash
+./scripts/generate-key.sh
+./client/connect.sh -H 192.168.1.50 -u labremote -k ./keys/lab_ed25519
+powershell -ExecutionPolicy Bypass -File .\client\connect.ps1 -Host 192.168.1.50 -User labremote -Key .\keys\lab_ed25519
+powershell -ExecutionPolicy Bypass -File .\windows\setup-ssh-server.ps1 -Uninstall
+```
+
+## Step 4. Verify
+
+- Check the generated files and terminal output.
+- Run `git status` to confirm no unexpected changes.
+- If something fails, rerun with `--help` and review the requirements.
+
+## Exercises
+
+1. Run the script with each main option and note the differences.
+2. Change one parameter and explain how the result changes.
+3. Restore the initial state with `git checkout -- .`.
+
+## Troubleshooting
+
+| Symptom | Action |
+|---|---|
+| `Permission denied` | `chmod +x client/connect.ps1` |
+| Missing Python module | `python3 -m pip install <module>` |
+| Mirror not syncing | Check `GITLAB_TOKEN` / `GH_TOKEN` secrets |
+
+## Glossary
+
+- **script**: file with instructions to automate a task.
+- **mirror**: identical copy of the repository on another platform.
+- **dry-run**: simulation that changes nothing.
+
+For more context: Español · English · Bable/Asturianu.
