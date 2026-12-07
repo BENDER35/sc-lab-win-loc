@@ -1,4 +1,9 @@
-# Laboratorio de acceso remoto local (Windows ↔ Linux) con SSH
+# Mirror Status
+- GitHub: https://github.com/BENDER35/sc_lab_win_loc
+- GitLab: https://gitlab.com/BENDER_5000/sc_lab_win_loc
+
+This project is mirrored between GitHub and GitLab for backup and accessibility.
+
 
 [Español](README.md) · [English](README.en.md) · [Bable/Asturianu](README.ast.md)
 
